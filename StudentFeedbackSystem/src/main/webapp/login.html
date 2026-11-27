@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Student Feedback System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="centered-layout">
+    <main class="card card-narrow">
+        <header class="card-header">
+            <span class="badge-pill">Administrator Access</span>
+            <h1>Admin Sign In</h1>
+            <p>Sign in to review, search, and filter student feedback submissions.</p>
+        </header>
+
+        <div id="statusAlert" class="alert" role="alert"></div>
+
+        <form id="loginForm" action="login" method="post" novalidate>
+            <div class="form-group">
+                <label for="username">Username <span class="required-mark">*</span></label>
+                <input type="text" id="username" name="username" autocomplete="username"
+                       placeholder="Enter admin username" required>
+                <span class="error-text" id="usernameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password <span class="required-mark">*</span></label>
+                <input type="password" id="password" name="password" autocomplete="current-password"
+                       placeholder="Enter admin password" required>
+                <span class="error-text" id="passwordError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+
+        <footer class="card-footer">
+            <a href="index.html">&larr; Back to Feedback Form</a>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const alertBox = document.getElementById('statusAlert');
+            const error = params.get('error');
+            const loggedOut = params.get('loggedOut');
+
+            if (error === 'invalid') {
+                alertBox.textContent = 'Invalid username or password. Please try again.';
+                alertBox.classList.add('alert-error', 'visible');
+            } else if (error === 'auth') {
+                alertBox.textContent = 'Please sign in to access the admin dashboard.';
+                alertBox.classList.add('alert-error', 'visible');
+            } else if (loggedOut === 'true') {
+                alertBox.textContent = 'You have been signed out safely.';
+                alertBox.classList.add('alert-success', 'visible');
+            }
+
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('submit', function (event) {
+                let valid = true;
+                const username = document.getElementById('username');
+                const password = document.getElementById('password');
+                const usernameError = document.getElementById('usernameError');
+                const passwordError = document.getElementById('passwordError');
+
+                if (!username.value.trim()) {
+                    usernameError.textContent = 'Username is required.';
+                    username.classList.add('input-invalid');
+                    valid = false;
+                } else {
+                    usernameError.textContent = '';
+                    username.classList.remove('input-invalid');
+                }
+
+                if (!password.value) {
+                    passwordError.textContent = 'Password is required.';
+                    password.classList.add('input-invalid');
+                    valid = false;
+                } else {
+                    passwordError.textContent = '';
+                    password.classList.remove('input-invalid');
+                }
+
+                if (!valid) {
+                    event.preventDefault();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

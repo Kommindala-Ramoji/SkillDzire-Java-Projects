@@ -1,0 +1,32 @@
+# Compiled Java classes and build output
+target/
+*.class
+
+# Package archives
+*.war
+*.jar
+*.ear
+
+# Maven wrapper / logs
+.mvn/timing.properties
+*.log
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.metadata/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / local secrets
+.env
+*.local

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="centered-layout">
+    <main class="card">
+        <header class="card-header">
+            <span class="badge-pill">Course Evaluation</span>
+            <h1>Student Feedback</h1>
+            <p>Share your honest experience to help us improve our courses and mentoring.</p>
+        </header>
+
+        <div id="serverAlert" class="alert alert-error" role="alert"></div>
+
+        <form id="feedbackForm" action="submit-feedback" method="post" novalidate>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="studentName">Student Name <span class="required-mark">*</span></label>
+                    <input type="text" id="studentName" name="studentName" maxlength="100"
+                           placeholder="e.g., Aarav Sharma" required>
+                    <span class="error-text" id="studentNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required-mark">*</span></label>
+                    <input type="email" id="email" name="email" maxlength="150"
+                           placeholder="e.g., aarav@example.com" required>
+                    <span class="error-text" id="emailError"></span>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="course">Course / Program <span class="required-mark">*</span></label>
+                    <input type="text" id="course" name="course" maxlength="120"
+                           placeholder="e.g., Full Stack Java" required>
+                    <span class="error-text" id="courseError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Feedback Category <span class="required-mark">*</span></label>
+                    <select id="category" name="category" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="Course Content">Course Content</option>
+                        <option value="Instructor">Instructor</option>
+                        <option value="Lab &amp; Resources">Lab &amp; Resources</option>
+                        <option value="Platform &amp; Support">Platform &amp; Support</option>
+                        <option value="Overall Experience">Overall Experience</option>
+                    </select>
+                    <span class="error-text" id="categoryError"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Overall Rating <span class="required-mark">*</span></label>
+                <div class="star-rating" role="radiogroup" aria-label="Overall Rating">
+                    <input type="radio" id="star5" name="rating" value="5">
+                    <label for="star5" title="5 stars - Excellent">&#9733;</label>
+
+                    <input type="radio" id="star4" name="rating" value="4">
+                    <label for="star4" title="4 stars - Very Good">&#9733;</label>
+
+                    <input type="radio" id="star3" name="rating" value="3">
+                    <label for="star3" title="3 stars - Good">&#9733;</label>
+
+                    <input type="radio" id="star2" name="rating" value="2">
+                    <label for="star2" title="2 stars - Fair">&#9733;</label>
+
+                    <input type="radio" id="star1" name="rating" value="1">
+                    <label for="star1" title="1 star - Needs Improvement">&#9733;</label>
+                </div>
+                <span class="error-text" id="ratingError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="comments">Detailed Feedback <span class="required-mark">*</span></label>
+                <textarea id="comments" name="comments" maxlength="1000"
+                          placeholder="Tell us what worked well and what could be improved..." required></textarea>
+                <div class="field-meta">
+                    <span class="error-text" id="commentsError"></span>
+                    <span class="char-counter" id="charCounter">0 / 1000</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+
+        <footer class="card-footer">
+            Are you an administrator? <a href="login.html">Go to Admin Login</a>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            const form = document.getElementById('feedbackForm');
+            const comments = document.getElementById('comments');
+            const charCounter = document.getElementById('charCounter');
+            const serverAlert = document.getElementById('serverAlert');
+
+            const params = new URLSearchParams(window.location.search);
+            const errorMsg = params.get('error');
+            if (errorMsg) {
+                serverAlert.textContent = errorMsg;
+                serverAlert.classList.add('visible');
+            }
+
+            comments.addEventListener('input', function () {
+                charCounter.textContent = comments.value.length + ' / 1000';
+            });
+
+            function setFieldError(inputEl, errorEl, message) {
+                errorEl.textContent = message;
+                if (inputEl) {
+                    inputEl.classList.toggle('input-invalid', Boolean(message));
+                }
+            }
+
+            form.addEventListener('submit', function (event) {
+                let valid = true;
+
+                const nameInput = document.getElementById('studentName');
+                const emailInput = document.getElementById('email');
+                const courseInput = document.getElementById('course');
+                const categoryInput = document.getElementById('category');
+                const selectedRating = form.querySelector('input[name="rating"]:checked');
+
+                const emailPattern = /^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+                if (nameInput.value.trim().length < 2) {
+                    setFieldError(nameInput, document.getElementById('studentNameError'),
+                        'Please enter your full name (at least 2 characters).');
+                    valid = false;
+                } else {
+                    setFieldError(nameInput, document.getElementById('studentNameError'), '');
+                }
+
+                if (!emailPattern.test(emailInput.value.trim())) {
+                    setFieldError(emailInput, document.getElementById('emailError'),
+                        'Please enter a valid email address.');
+                    valid = false;
+                } else {
+                    setFieldError(emailInput, document.getElementById('emailError'), '');
+                }
+
+                if (courseInput.value.trim().length < 2) {
+                    setFieldError(courseInput, document.getElementById('courseError'),
+                        'Please enter the course or program name.');
+                    valid = false;
+                } else {
+                    setFieldError(courseInput, document.getElementById('courseError'), '');
+                }
+
+                if (!categoryInput.value) {
+                    setFieldError(categoryInput, document.getElementById('categoryError'),
+                        'Please choose a feedback category.');
+                    valid = false;
+                } else {
+                    setFieldError(categoryInput, document.getElementById('categoryError'), '');
+                }
+
+                if (!selectedRating) {
+                    setFieldError(null, document.getElementById('ratingError'),
+                        'Please select a star rating from 1 to 5.');
+                    valid = false;
+                } else {
+                    setFieldError(null, document.getElementById('ratingError'), '');
+                }
+
+                if (comments.value.trim().length < 10) {
+                    setFieldError(comments, document.getElementById('commentsError'),
+                        'Please enter at least 10 characters of feedback.');
+                    valid = false;
+                } else {
+                    setFieldError(comments, document.getElementById('commentsError'), '');
+                }
+
+                if (!valid) {
+                    event.preventDefault();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
