@@ -41,7 +41,7 @@ StudentManagementSystem/
     └── main/
         ├── java/
         │   └── com/
-        │       └── skilldezire/
+        │       └── skilldzire/
         │           └── studentmgmt/
         │               ├── StudentManagementSystem.java
         │               ├── dao/
@@ -90,7 +90,7 @@ StudentManagementSystem/
 
 ```bash
 mvn clean compile
-mvn exec:java -Dexec.mainClass="com.skilldezire.studentmgmt.StudentManagementSystem"
+mvn exec:java -Dexec.mainClass="com.skilldzire.studentmgmt.StudentManagementSystem"
 ```
 
 Or package a JAR and run with the MySQL connector on the classpath:
@@ -119,12 +119,12 @@ mvn clean package
 
    **Windows:**
    ```powershell
-   java -cp "out;src\main\resources;path\to\mysql-connector-j-8.0.33.jar" com.skilldezire.studentmgmt.StudentManagementSystem
+   java -cp "out;src\main\resources;path\to\mysql-connector-j-8.0.33.jar" com.skilldzire.studentmgmt.StudentManagementSystem
    ```
 
    **Linux / macOS:**
    ```bash
-   java -cp "out:src/main/resources:path/to/mysql-connector-j-8.0.33.jar" com.skilldezire.studentmgmt.StudentManagementSystem
+   java -cp "out:src/main/resources:path/to/mysql-connector-j-8.0.33.jar" com.skilldzire.studentmgmt.StudentManagementSystem
    ```
 
 ---

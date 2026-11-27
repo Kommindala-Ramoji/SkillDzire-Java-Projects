@@ -1,4 +1,4 @@
-# 🚀 SkillDezire Java Projects Portfolio
+# 🚀 SkillDzire Java Projects Portfolio
 
 A production-grade, original collection of 5 Java projects covering core OOP, desktop GUI development, web applications, enterprise Spring Boot REST APIs, and database connectivity.
 
@@ -30,14 +30,14 @@ A production-grade, original collection of 5 Java projects covering core OOP, de
 ```bash
 cd ExpenseTracker
 javac -d out (Get-ChildItem -Recurse -Filter *.java src/main/java).FullName
-java -cp out com.skilldezire.expensetracker.ExpenseTracker
+java -cp out com.skilldzire.expensetracker.ExpenseTracker
 ```
 
 ### 2. Virtual Pet Simulator (Desktop Swing)
 ```bash
 cd VirtualPetSimulator
 javac -d out (Get-ChildItem -Recurse -Filter *.java src/main/java).FullName
-java -cp out com.skilldezire.virtualpet.VirtualPetSimulator
+java -cp out com.skilldzire.virtualpet.VirtualPetSimulator
 ```
 
 ### 3. Employee Management System (Spring Boot 3)
@@ -59,7 +59,7 @@ mvn clean package
 cd StudentManagementSystem
 # Ensure MySQL is running and schema.sql is executed
 javac -d out (Get-ChildItem -Recurse -Filter *.java src/main/java).FullName
-java -cp "out;lib/*" com.skilldezire.studentmgmt.StudentManagementSystem
+java -cp "out;lib/*" com.skilldzire.studentmgmt.StudentManagementSystem
 ```
 
 ---

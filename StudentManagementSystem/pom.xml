@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.skilldezire.studentmgmt</groupId>
+    <groupId>com.skilldzire.studentmgmt</groupId>
     <artifactId>student-management-system</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
@@ -47,7 +47,7 @@
                     <archive>
                         <manifest>
                             <addClasspath>true</addClasspath>
-                            <mainClass>com.skilldezire.studentmgmt.StudentManagementSystem</mainClass>
+                            <mainClass>com.skilldzire.studentmgmt.StudentManagementSystem</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
@@ -58,7 +58,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
-                    <mainClass>com.skilldezire.studentmgmt.StudentManagementSystem</mainClass>
+                    <mainClass>com.skilldzire.studentmgmt.StudentManagementSystem</mainClass>
                 </configuration>
             </plugin>
         </plugins>

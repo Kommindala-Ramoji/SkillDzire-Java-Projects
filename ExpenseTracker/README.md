@@ -55,16 +55,16 @@ Open a terminal in the project root directory (`ExpenseTracker/`):
 
 ```powershell
 mkdir out -Force
-javac -d out -sourcepath src\main\java src\main\java\com\skilldezire\expensetracker\ExpenseTracker.java
-java -cp out com.skilldezire.expensetracker.ExpenseTracker
+javac -d out -sourcepath src\main\java src\main\java\com\skilldzire\expensetracker\ExpenseTracker.java
+java -cp out com.skilldzire.expensetracker.ExpenseTracker
 ```
 
 ### macOS / Linux
 
 ```bash
 mkdir -p out
-javac -d out -sourcepath src/main/java src/main/java/com/skilldezire/expensetracker/ExpenseTracker.java
-java -cp out com.skilldezire.expensetracker.ExpenseTracker
+javac -d out -sourcepath src/main/java src/main/java/com/skilldzire/expensetracker/ExpenseTracker.java
+java -cp out com.skilldzire.expensetracker.ExpenseTracker
 ```
 
 ---
@@ -79,7 +79,7 @@ ExpenseTracker/
     └── main/
         └── java/
             └── com/
-                └── skilldezire/
+                └── skilldzire/
                     └── expensetracker/
                         ├── ExpenseTracker.java
                         ├── model/
