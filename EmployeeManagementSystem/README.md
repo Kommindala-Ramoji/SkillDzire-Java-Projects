@@ -27,7 +27,7 @@ EmployeeManagementSystem/
 ├── README.md
 └── src/
     ├── main/
-    │   ├── java/com/skilldezire/ems/
+    │   ├── java/com/skilldzire/ems/
     │   │   ├── EmsApplication.java
     │   │   ├── config/
     │   │   │   ├── JwtAuthFilter.java
@@ -62,7 +62,7 @@ EmployeeManagementSystem/
     │   └── resources/
     │       └── application.properties
     └── test/
-        └── java/com/skilldezire/ems/service/
+        └── java/com/skilldzire/ems/service/
             └── EmployeeServiceTest.java
 ```
 

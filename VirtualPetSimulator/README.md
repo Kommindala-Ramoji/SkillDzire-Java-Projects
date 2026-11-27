@@ -36,7 +36,7 @@ VirtualPetSimulator/
     └── main/
         └── java/
             └── com/
-                └── skilldezire/
+                └── skilldzire/
                     └── virtualpet/
                         ├── VirtualPetSimulator.java
                         ├── model/
@@ -81,7 +81,7 @@ javac -d out $(find src/main/java -name "*.java")
 ### Run
 
 ```bash
-java -cp out com.skilldezire.virtualpet.VirtualPetSimulator
+java -cp out com.skilldzire.virtualpet.VirtualPetSimulator
 ```
 
 ---

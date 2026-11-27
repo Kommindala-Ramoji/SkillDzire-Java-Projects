@@ -20,7 +20,7 @@
     <!-- Authentication Filter for protected admin endpoints -->
     <filter>
         <filter-name>AuthFilter</filter-name>
-        <filter-class>com.skilldezire.feedback.filter.AuthFilter</filter-class>
+        <filter-class>com.skilldzire.feedback.filter.AuthFilter</filter-class>
     </filter>
     <filter-mapping>
         <filter-name>AuthFilter</filter-name>
@@ -34,7 +34,7 @@
     <!-- Feedback Submission Servlet -->
     <servlet>
         <servlet-name>FeedbackServlet</servlet-name>
-        <servlet-class>com.skilldezire.feedback.servlet.FeedbackServlet</servlet-class>
+        <servlet-class>com.skilldzire.feedback.servlet.FeedbackServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>FeedbackServlet</servlet-name>
@@ -44,7 +44,7 @@
     <!-- Admin Feedback View Servlet -->
     <servlet>
         <servlet-name>ViewFeedbackServlet</servlet-name>
-        <servlet-class>com.skilldezire.feedback.servlet.ViewFeedbackServlet</servlet-class>
+        <servlet-class>com.skilldzire.feedback.servlet.ViewFeedbackServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>ViewFeedbackServlet</servlet-name>
@@ -54,7 +54,7 @@
     <!-- Admin Login Servlet -->
     <servlet>
         <servlet-name>LoginServlet</servlet-name>
-        <servlet-class>com.skilldezire.feedback.servlet.LoginServlet</servlet-class>
+        <servlet-class>com.skilldzire.feedback.servlet.LoginServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>LoginServlet</servlet-name>
@@ -64,7 +64,7 @@
     <!-- Admin Logout Servlet -->
     <servlet>
         <servlet-name>LogoutServlet</servlet-name>
-        <servlet-class>com.skilldezire.feedback.servlet.LogoutServlet</servlet-class>
+        <servlet-class>com.skilldzire.feedback.servlet.LogoutServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>LogoutServlet</servlet-name>

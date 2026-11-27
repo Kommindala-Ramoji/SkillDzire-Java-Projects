@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.skilldezire</groupId>
+    <groupId>com.skilldzire</groupId>
     <artifactId>employee-management-system</artifactId>
     <version>1.0.0</version>
     <name>EmployeeManagementSystem</name>

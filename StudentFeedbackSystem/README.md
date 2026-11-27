@@ -37,7 +37,7 @@ StudentFeedbackSystem/
 │   └── schema.sql
 └── src/
     └── main/
-        ├── java/com/skilldezire/feedback/
+        ├── java/com/skilldzire/feedback/
         │   ├── dao/FeedbackDAO.java
         │   ├── db/DBConnection.java
         │   ├── filter/AuthFilter.java
