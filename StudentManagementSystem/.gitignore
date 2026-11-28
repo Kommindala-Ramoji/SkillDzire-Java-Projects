@@ -17,6 +17,7 @@ buildNumber.properties
 
 # Package files
 *.jar
+!lib/*.jar
 *.war
 *.nar
 *.ear
